@@ -1,6 +1,7 @@
 const params = new URLSearchParams(window.location.search);
 
 const product = {
+  id: params.get('id') || Date.now().toString(), // 👈 fallback unique ID if no 'id' param
   name: params.get('name'),
   description: params.get('description'),
   price: params.get('price'),
@@ -25,7 +26,8 @@ addToCartBtn.addEventListener("click", () => {
   const quantity = parseInt(quantityInput.value) || 1;
 
   // Check if this product already exists in the cart
-  const existingItem = cart.find(item => item.name === product.name);
+  const existingItem = cart.find(item => item.id === product.id);
+
 
   if (existingItem) {
     existingItem.quantity += quantity; // increase existing quantity
